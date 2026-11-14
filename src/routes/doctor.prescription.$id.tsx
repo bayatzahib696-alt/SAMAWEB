@@ -34,20 +34,34 @@ function WriteRx() {
     queryFn: async () => {
       const { data: a } = await db.from("appointments").select("*").eq("id", id).maybeSingle();
       if (!a) return null;
-      const { data: p } = await db.from("profiles").select("full_name").eq("id", a.patient_id).maybeSingle();
-      const { data: med } = await db.from("patient_medical_info").select("*").eq("patient_id", a.patient_id).maybeSingle();
+      const { data: p } = await db
+        .from("profiles")
+        .select("full_name")
+        .eq("id", a.patient_id)
+        .maybeSingle();
+      const { data: med } = await db
+        .from("patient_medical_info")
+        .select("*")
+        .eq("patient_id", a.patient_id)
+        .maybeSingle();
       return { ...a, patient: p, medical: med };
     },
   });
 
   useEffect(() => {
     if (!user) return;
-    db.from("prescriptions").select("*").eq("appointment_id", id).maybeSingle().then(({ data }) => {
-      if (data) {
-        setDiagnosis(data.diagnosis); setMedicine(data.medicine);
-        setInstructions(data.instructions || ""); setFollowUp(data.follow_up_notes || "");
-      }
-    });
+    db.from("prescriptions")
+      .select("*")
+      .eq("appointment_id", id)
+      .maybeSingle()
+      .then(({ data }: { data: any }) => {
+        if (data) {
+          setDiagnosis(data.diagnosis);
+          setMedicine(data.medicine);
+          setInstructions(data.instructions || "");
+          setFollowUp(data.follow_up_notes || "");
+        }
+      });
   }, [id, user]);
 
   const submit = async (e: React.FormEvent) => {
@@ -58,11 +72,15 @@ function WriteRx() {
       appointment_id: appt.id,
       doctor_id: user.id,
       patient_id: appt.patient_id,
-      diagnosis, medicine,
+      diagnosis,
+      medicine,
       instructions: instructions || null,
       follow_up_notes: followUp || null,
     });
-    if (error) { setSaving(false); return toast.error(error.message); }
+    if (error) {
+      setSaving(false);
+      return toast.error(error.message);
+    }
     await db.from("appointments").update({ status: "completed" }).eq("id", appt.id);
     await db.from("payments").update({ status: "paid" }).eq("appointment_id", appt.id);
     setSaving(false);
@@ -73,9 +91,16 @@ function WriteRx() {
   return (
     <AppShell requiredRole="doctor" title="" nav={[{ to: "/doctor", label: "Dashboard" }]}>
       <div className="mx-auto max-w-2xl">
-        <Link to="/doctor" className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Back</Link>
+        <Link
+          to="/doctor"
+          className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back
+        </Link>
         <h1 className="mb-1 text-3xl font-bold tracking-tight">Write Prescription</h1>
-        <p className="mb-6 text-sm text-muted-foreground">Patient: {appt?.patient?.full_name || "—"} · {appt?.appointment_date}</p>
+        <p className="mb-6 text-sm text-muted-foreground">
+          Patient: {appt?.patient?.full_name || "—"} · {appt?.appointment_date}
+        </p>
         <Card className="mb-6">
           <CardHeader className="flex flex-row items-start gap-3">
             <AlertTriangle className="mt-1 h-5 w-5 text-warning" />
@@ -92,24 +117,62 @@ function WriteRx() {
           </CardContent>
         </Card>
 
-        <Card><CardHeader><CardTitle>Visit Details</CardTitle></CardHeader>
-        <CardContent>
-          <form onSubmit={submit} className="space-y-4">
-            <div className="space-y-1.5"><Label>Diagnosis</Label><Input required value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>Prescription medicine</Label><Textarea rows={3} required value={medicine} onChange={(e) => setMedicine(e.target.value)} placeholder="e.g. Amoxicillin 500mg — 1 tablet 3x/day for 5 days" /></div>
-            <div className="space-y-1.5"><Label>Instructions</Label><Textarea rows={2} value={instructions} onChange={(e) => setInstructions(e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>Follow-up notes</Label><Textarea rows={2} value={followUp} onChange={(e) => setFollowUp(e.target.value)} /></div>
-            <Button type="submit" className="w-full" disabled={saving}>{saving ? "Submitting..." : "Submit prescription"}</Button>
-          </form>
-        </CardContent></Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Visit Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={submit} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label>Diagnosis</Label>
+                <Input required value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Prescription medicine</Label>
+                <Textarea
+                  rows={3}
+                  required
+                  value={medicine}
+                  onChange={(e) => setMedicine(e.target.value)}
+                  placeholder="e.g. Amoxicillin 500mg — 1 tablet 3x/day for 5 days"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Instructions</Label>
+                <Textarea
+                  rows={2}
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label>Follow-up notes</Label>
+                <Textarea rows={2} value={followUp} onChange={(e) => setFollowUp(e.target.value)} />
+              </div>
+              <Button type="submit" className="w-full" disabled={saving}>
+                {saving ? "Submitting..." : "Submit prescription"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       </div>
     </AppShell>
   );
 }
 
-function Medical({ label, value, urgent = false }: { label: string; value?: string | null; urgent?: boolean }) {
+function Medical({
+  label,
+  value,
+  urgent = false,
+}: {
+  label: string;
+  value?: string | null;
+  urgent?: boolean;
+}) {
   return (
-    <div className={`rounded-xl border p-3 ${urgent && value ? "border-warning/40 bg-warning/10" : "bg-background"}`}>
+    <div
+      className={`rounded-xl border p-3 ${urgent && value ? "border-warning/40 bg-warning/10" : "bg-background"}`}
+    >
       <div className="mb-1 flex items-center gap-2 text-xs font-medium text-muted-foreground">
         <HeartPulse className="h-3.5 w-3.5" /> {label}
       </div>
@@ -117,4 +180,3 @@ function Medical({ label, value, urgent = false }: { label: string; value?: stri
     </div>
   );
 }
-

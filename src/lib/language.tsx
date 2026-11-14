@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Lang = "en" | "fa" | "ps";
 const LANGUAGE_KEY = "sama_language";
@@ -84,7 +77,8 @@ const dictionary = {
     appointmentBookingText: "Patients can request appointments and doctors can accept or reject.",
     careCoordinationText: "Admin and care team can manage patient requests and follow-up tasks.",
     patientHealthProfile: "Patient health profile",
-    patientHealthProfileText: "Store allergies, medication notes, treatment plans, and visit history.",
+    patientHealthProfileText:
+      "Store allergies, medication notes, treatment plans, and visit history.",
     doctorReviews: "Doctor reviews",
     doctorReviewsText: "Patients can rate doctors and help others choose the right provider.",
     labCommunication: "Lab communication",
@@ -272,7 +266,8 @@ const dictionary = {
     appointmentBookingText: "ناروغان کولی شي ملاقات وغواړي او ډاکټران یې قبول یا رد کړي.",
     careCoordinationText: "اډمین او د پاملرنې ټیم د ناروغانو غوښتنې او تعقیبونه مدیریت کوي.",
     patientHealthProfile: "د ناروغ روغتیایي پروفایل",
-    patientHealthProfileText: "حساسیتونه، د دوا یادښتونه، د درملنې پلان او د لیدنو تاریخچه خوندي کړئ.",
+    patientHealthProfileText:
+      "حساسیتونه، د دوا یادښتونه، د درملنې پلان او د لیدنو تاریخچه خوندي کړئ.",
     doctorReviews: "د ډاکټر نظرونه",
     doctorReviewsText: "ناروغان کولی شي ډاکټر ته درجه ورکړي او نورو سره مرسته وکړي.",
     labCommunication: "لابراتوار اړیکه",
@@ -335,7 +330,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLang,
       t: (key) => dictionary[lang][key] || dictionary.en[key] || key,
     }),
-    [lang, isRtl]
+    [lang, isRtl],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
@@ -371,7 +366,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
       aria-label={t("language")}
-      className={`rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm outline-none transition hover:border-emerald-300 ${className}`}
+      className={`sama-focus rounded-full border border-[#E5E2F0]/18 bg-[#0C0D21] px-3 py-2 text-sm font-extrabold text-[#E5E2F0] shadow-sm outline-none transition hover:border-[#037E76] ${className}`}
     >
       <option value="en">English</option>
       <option value="fa">دری</option>
@@ -389,11 +384,14 @@ export function GlobalLanguageButton() {
 }
 
 export function SamaLogo({ small = false }: { small?: boolean }) {
-  return (
-    <img
-      src="/sama-logo.png"
-      alt="SAMA"
-      className={small ? "h-10 w-auto object-contain" : "h-16 w-auto object-contain"}
-    />
-  );
+  if (small) {
+    return (
+      <span className="inline-flex items-center gap-2.5" aria-label="SAMA">
+        <img src="/sama-mark.png" alt="" className="h-10 w-10 rounded-xl object-cover" />
+        <span className="text-lg font-black tracking-[0.18em] text-inherit">SAMA</span>
+      </span>
+    );
+  }
+
+  return <img src="/sama-logo.png" alt="SAMA" className="h-28 w-auto max-w-full object-contain" />;
 }

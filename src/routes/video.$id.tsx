@@ -65,7 +65,7 @@ function VideoCall() {
       </div>
 
       <div className="border-t border-white/10 bg-black/30 px-4 py-2 text-center text-xs opacity-70">
-        Prototype placeholder — real video integration coming soon.
+        Simulated consultation. Live video is planned for Phase 2.
         <Link to="/" className="ml-3 underline">Exit</Link>
       </div>
     </div>

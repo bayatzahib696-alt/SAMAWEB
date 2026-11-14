@@ -4,12 +4,14 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build --config vite.static.config.ts",
+    "dev": "vite",
+    "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "vercel:preview": "vercel",
+    "vercel:prod": "vercel --prod"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

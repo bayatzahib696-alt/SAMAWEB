@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import type { AppRole } from "@/hooks/use-auth";
+import { getUserRole, type AppRole } from "@/hooks/use-auth";
 import { SPECIALTIES } from "@/lib/constants";
 import { LanguageSwitcher, SamaLogo, useLanguage } from "@/lib/language";
 
@@ -11,26 +13,12 @@ interface AuthCardProps {
   allowSignup?: boolean;
 }
 
-const ROLE_KEY = "sama_role";
-
 function dashboardFor(role: AppRole) {
   return `/${role}`;
 }
 
-async function withTimeout<T>(promise: Promise<T>, ms = 15000): Promise<T> {
-  let timer: ReturnType<typeof setTimeout>;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("Request timed out. Please try again.")), ms);
-  });
-
-  try {
-    return await Promise.race([promise, timeout]);
-  } finally {
-    clearTimeout(timer!);
-  }
-}
-
 export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCardProps) {
+  const navigate = useNavigate();
   const { t } = useLanguage();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [loading, setLoading] = useState(false);
@@ -38,13 +26,11 @@ export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCard
 
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPwd, setLoginPwd] = useState("");
-
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [pwd, setPwd] = useState("");
   const [cpwd, setCpwd] = useState("");
-
   const [specialty, setSpecialty] = useState<string>(SPECIALTIES[0] || "General Physician");
   const [licenseNumber, setLicenseNumber] = useState("");
   const [yearsExperience, setYearsExperience] = useState("");
@@ -64,24 +50,36 @@ export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCard
     setMessage(t("signingIn"));
 
     try {
-      const { error } = await withTimeout(
-        supabase.auth.signInWithPassword({ email: cleanEmail, password: loginPwd })
-      );
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password: loginPwd,
+      });
 
       if (error) {
-        setLoading(false);
-        setMessage(error.message);
+        console.error("[SAMA AUTH]", error);
+        setMessage(authErrorMessage(error));
         return;
       }
 
-      window.localStorage.setItem(ROLE_KEY, role);
-      setTimeout(() => {
-        window.location.href = dashboardFor(role);
-      }, 250);
-    } catch (err: any) {
-      console.error("Login error:", err);
+      if (!data.session || !data.user) {
+        setMessage("Login did not create an authenticated session.");
+        return;
+      }
+
+      const verifiedRole = await getUserRole(data.user.id);
+
+      if (verifiedRole !== role) {
+        await supabase.auth.signOut();
+        setMessage("This account does not have access to this portal.");
+        return;
+      }
+
+      await navigate({ to: dashboardFor(role) });
+    } catch (error) {
+      console.error("[SAMA AUTH]", error);
+      setMessage(error instanceof Error ? error.message : "Login failed.");
+    } finally {
       setLoading(false);
-      setMessage(err?.message || "Login failed.");
     }
   };
 
@@ -101,8 +99,7 @@ export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCard
     setMessage(t("creatingAccount"));
 
     try {
-      const { error } = await withTimeout(
-        supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
           email: email.trim().toLowerCase(),
           password: pwd,
           options: {
@@ -121,85 +118,215 @@ export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCard
                 : {}),
             },
           },
-        })
-      );
+      });
 
       if (error) {
-        setLoading(false);
-        setMessage(error.message);
+        console.error("[SAMA AUTH]", error);
+        setMessage(authErrorMessage(error));
         return;
       }
 
-      window.localStorage.setItem(ROLE_KEY, role);
-      setTimeout(() => {
-        window.location.href = dashboardFor(role);
-      }, 350);
-    } catch (err: any) {
-      console.error("Signup error:", err);
+      if (!data.user) {
+        setMessage("Signup did not create an account.");
+        return;
+      }
+      if (!data.session) {
+        setMessage("Account created. Please check your email to confirm your account before signing in.");
+        return;
+      }
+
+      const verifiedRole = await getUserRole(data.user.id);
+      if (verifiedRole !== role) {
+        await supabase.auth.signOut();
+        setMessage("This account does not have access to this portal.");
+        return;
+      }
+
+      await navigate({ to: dashboardFor(role) });
+    } catch (error) {
+      console.error("[SAMA AUTH]", error);
+      setMessage(error instanceof Error ? error.message : "Signup failed.");
+    } finally {
       setLoading(false);
-      setMessage(err?.message || "Signup failed.");
     }
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc", padding: "34px 16px" }}>
-      <div style={{ maxWidth: 440, margin: "0 auto" }}>
-        <div style={topBarStyle}>
-          <a href="/" style={backStyle}>← {t("goHome")}</a>
+    <div className="min-h-screen bg-[#0C0D21] px-4 py-8 text-[#E5E2F0] sm:py-12">
+      <div className="mx-auto max-w-md">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <a
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#E5E2F0]/75 transition hover:text-[#037E76]"
+          >
+            <ArrowLeft className="h-4 w-4" /> {t("goHome")}
+          </a>
           <LanguageSwitcher />
         </div>
 
-        <div style={{ marginBottom: 20 }}><SamaLogo /></div>
+        <div className="mb-6 flex justify-center">
+          <SamaLogo />
+        </div>
 
-        <div style={cardStyle}>
-          <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{title}</h2>
-          <p style={{ color: "#64748b", marginTop: 8, marginBottom: 20 }}>{subtitle}</p>
+        <div className="rounded-3xl border border-[#E5E2F0]/12 bg-[#E5E2F0] p-6 text-[#0C0D21] shadow-2xl shadow-black/30 sm:p-7">
+          <div className="flex items-start gap-3">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#037E76] text-[#E5E2F0]">
+              <LockKeyhole className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-black">{title}</h1>
+              <p className="mt-1 text-sm leading-6 text-[#0C0D21]/62">{subtitle}</p>
+            </div>
+          </div>
 
-          <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
-            <button
-              type="button"
-              onClick={() => { setMode("login"); setMessage(""); }}
-              style={{ ...tabStyle, background: mode === "login" ? "#0f766e" : "white", color: mode === "login" ? "white" : "#0f172a" }}
+          <div className="mt-6 flex gap-2 rounded-2xl bg-[#0C0D21]/6 p-1.5">
+            <ModeButton
+              active={mode === "login"}
+              onClick={() => {
+                setMode("login");
+                setMessage("");
+              }}
             >
               {t("login")}
-            </button>
+            </ModeButton>
             {allowSignup && (
-              <button
-                type="button"
-                onClick={() => { setMode("signup"); setMessage(""); }}
-                style={{ ...tabStyle, background: mode === "signup" ? "#0f766e" : "white", color: mode === "signup" ? "white" : "#0f172a" }}
+              <ModeButton
+                active={mode === "signup"}
+                onClick={() => {
+                  setMode("signup");
+                  setMessage("");
+                }}
               >
                 {t("signup")}
-              </button>
+              </ModeButton>
             )}
           </div>
 
-          {message && <div style={messageStyle}>{message}</div>}
+          {message && (
+            <div className="mt-5 rounded-xl border border-[#037E76]/20 bg-[#037E76]/10 px-4 py-3 text-sm font-semibold text-[#0C0D21]">
+              {message}
+            </div>
+          )}
 
           {mode === "login" && (
-            <form onSubmit={handleLogin}>
-              <Field label={t("email")}><input type="email" required value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} style={inputStyle} /></Field>
-              <Field label={t("password")}><input type="password" required value={loginPwd} onChange={(e) => setLoginPwd(e.target.value)} style={inputStyle} /></Field>
-              <button type="submit" disabled={loading} style={submitStyle}>{loading ? t("signingIn") : t("signIn")}</button>
+            <form onSubmit={handleLogin} className="mt-5 space-y-4">
+              <Field label={t("email")}>
+                <input
+                  className={inputClass}
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+              </Field>
+              <Field label={t("password")}>
+                <input
+                  className={inputClass}
+                  type="password"
+                  required
+                  value={loginPwd}
+                  onChange={(e) => setLoginPwd(e.target.value)}
+                />
+              </Field>
+              <SubmitButton loading={loading}>
+                {loading ? t("signingIn") : t("signIn")}
+              </SubmitButton>
             </form>
           )}
 
           {mode === "signup" && allowSignup && (
-            <form onSubmit={handleSignup}>
-              <Field label={t("fullName")}><input required value={fullName} onChange={(e) => setFullName(e.target.value)} style={inputStyle} /></Field>
-              <Field label={t("phoneNumber")}><input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+93 ..." style={inputStyle} /></Field>
-              <Field label={t("email")}><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} /></Field>
+            <form onSubmit={handleSignup} className="mt-5 space-y-4">
+              <Field label={t("fullName")}>
+                <input
+                  className={inputClass}
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+              </Field>
+              <Field label={t("phoneNumber")}>
+                <input
+                  className={inputClass}
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+93 ..."
+                />
+              </Field>
+              <Field label={t("email")}>
+                <input
+                  className={inputClass}
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </Field>
               {role === "doctor" && (
                 <>
-                  <Field label={t("specialty")}><select value={specialty} onChange={(e) => setSpecialty(e.target.value)} style={inputStyle}>{SPECIALTIES.map((s) => <option key={s} value={s}>{s}</option>)}</select></Field>
-                  <Field label={t("licenseNumber")}><input required value={licenseNumber} onChange={(e) => setLicenseNumber(e.target.value)} style={inputStyle} /></Field>
-                  <Field label={t("yearsExperience")}><input type="number" min="0" value={yearsExperience} onChange={(e) => setYearsExperience(e.target.value)} style={inputStyle} /></Field>
-                  <Field label={t("consultationFee")}><input type="number" min="0" required value={consultationFee} onChange={(e) => setConsultationFee(e.target.value)} style={inputStyle} /></Field>
+                  <Field label={t("specialty")}>
+                    <select
+                      className={inputClass}
+                      value={specialty}
+                      onChange={(e) => setSpecialty(e.target.value)}
+                    >
+                      {SPECIALTIES.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field label={t("licenseNumber")}>
+                    <input
+                      className={inputClass}
+                      required
+                      value={licenseNumber}
+                      onChange={(e) => setLicenseNumber(e.target.value)}
+                    />
+                  </Field>
+                  <Field label={t("yearsExperience")}>
+                    <input
+                      className={inputClass}
+                      type="number"
+                      min="0"
+                      value={yearsExperience}
+                      onChange={(e) => setYearsExperience(e.target.value)}
+                    />
+                  </Field>
+                  <Field label={t("consultationFee")}>
+                    <input
+                      className={inputClass}
+                      type="number"
+                      min="0"
+                      required
+                      value={consultationFee}
+                      onChange={(e) => setConsultationFee(e.target.value)}
+                    />
+                  </Field>
                 </>
               )}
-              <Field label={t("password")}><input type="password" required value={pwd} onChange={(e) => setPwd(e.target.value)} style={inputStyle} /></Field>
-              <Field label={t("confirmPassword")}><input type="password" required value={cpwd} onChange={(e) => setCpwd(e.target.value)} style={inputStyle} /></Field>
-              <button type="submit" disabled={loading} style={submitStyle}>{loading ? t("creatingAccount") : t("createAccount")}</button>
+              <Field label={t("password")}>
+                <input
+                  className={inputClass}
+                  type="password"
+                  required
+                  value={pwd}
+                  onChange={(e) => setPwd(e.target.value)}
+                />
+              </Field>
+              <Field label={t("confirmPassword")}>
+                <input
+                  className={inputClass}
+                  type="password"
+                  required
+                  value={cpwd}
+                  onChange={(e) => setCpwd(e.target.value)}
+                />
+              </Field>
+              <SubmitButton loading={loading}>
+                {loading ? t("creatingAccount") : t("createAccount")}
+              </SubmitButton>
             </form>
           )}
         </div>
@@ -208,19 +335,54 @@ export function AuthCard({ role, title, subtitle, allowSignup = true }: AuthCard
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label style={{ display: "block", marginBottom: 14 }}>
-      <span style={{ display: "block", marginBottom: 6, fontSize: 14, fontWeight: 700, color: "#334155" }}>{label}</span>
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-extrabold text-[#0C0D21]/78">{label}</span>
       {children}
     </label>
   );
 }
 
-const topBarStyle: React.CSSProperties = { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 22 };
-const backStyle: React.CSSProperties = { color: "#475569", textDecoration: "none", fontSize: 14, fontWeight: 700 };
-const cardStyle: React.CSSProperties = { background: "white", border: "1px solid #e2e8f0", borderRadius: 20, padding: 24, boxShadow: "0 20px 55px rgba(15, 23, 42, 0.08)" };
-const tabStyle: React.CSSProperties = { flex: 1, padding: "10px 12px", borderRadius: 12, border: "1px solid #cbd5e1", cursor: "pointer", fontWeight: 800 };
-const messageStyle: React.CSSProperties = { padding: 12, borderRadius: 12, background: "#fef3c7", color: "#92400e", marginBottom: 16, fontSize: 14 };
-const inputStyle: React.CSSProperties = { width: "100%", padding: "11px 12px", borderRadius: 12, border: "1px solid #cbd5e1", fontSize: 15, outline: "none", boxSizing: "border-box" };
-const submitStyle: React.CSSProperties = { width: "100%", padding: "12px 14px", borderRadius: 12, border: "none", background: "#0f766e", color: "white", fontSize: 15, fontWeight: 800, cursor: "pointer", marginTop: 6 };
+function ModeButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${active ? "bg-[#037E76] text-[#E5E2F0] shadow-sm" : "text-[#0C0D21]/62 hover:bg-[#E5E2F0]"}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SubmitButton({ loading, children }: { loading: boolean; children: ReactNode }) {
+  return (
+    <button
+      type="submit"
+      disabled={loading}
+      className="mt-1 w-full rounded-xl bg-[#037E76] px-4 py-3 text-sm font-extrabold text-[#E5E2F0] shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {children}
+    </button>
+  );
+}
+
+const inputClass =
+  "sama-focus h-11 w-full rounded-xl border border-[#0C0D21]/18 bg-[#E5E2F0] px-3 text-sm text-[#0C0D21] outline-none transition placeholder:text-[#0C0D21]/38 focus:border-[#037E76] focus:bg-[#E5E2F0]";
+
+function authErrorMessage(error: unknown) {
+  if (error instanceof Error && error.message.toLowerCase().includes("invalid login credentials")) {
+    return "The email or password is incorrect.";
+  }
+
+  return "We could not complete that request. Please try again.";
+}

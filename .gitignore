@@ -23,6 +23,7 @@ dist-ssr
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/tasks.json
 .idea
 .DS_Store
 *.suo
@@ -34,3 +35,14 @@ node_modules
 dist
 .vercel
 .env.local
+.vercel
+.env*
+
+.kilo/
+.vscode/
+supabase/.temp/
+.env
+.env.local
+.vercel/
+node_modules/
+dist/

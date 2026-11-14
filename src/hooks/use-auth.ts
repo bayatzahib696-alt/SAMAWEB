@@ -4,66 +4,88 @@ import type { Session, User } from "@supabase/supabase-js";
 
 export type AppRole = "patient" | "doctor" | "admin";
 
-const ROLE_KEY = "sama_role";
+export async function getUserRole(userId: string): Promise<AppRole | null> {
+  const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .maybeSingle();
 
-function getStoredRole(): AppRole | null {
-  if (typeof window === "undefined") return null;
-  const role = window.localStorage.getItem(ROLE_KEY);
-  if (role === "patient" || role === "doctor" || role === "admin") return role;
-  return null;
-}
-
-async function withTimeout<T>(promise: Promise<T>, ms = 8000): Promise<T> {
-  let timer: ReturnType<typeof setTimeout>;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("Session check timed out")), ms);
-  });
-  try {
-    return await Promise.race([promise, timeout]);
-  } finally {
-    clearTimeout(timer!);
+  if (error) {
+    console.error("[SAMA AUTH]", error);
+    return null;
   }
+
+  return data?.role ?? null;
 }
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [role, setRole] = useState<AppRole | null>(getStoredRole());
+  const [role, setRole] = useState<AppRole | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
 
+    async function applySession(nextSession: Session | null) {
+      if (!alive) return;
+
+      setSession(nextSession);
+      setUser(nextSession?.user ?? null);
+
+      if (!nextSession) {
+        setRole(null);
+        setLoading(false);
+        return;
+      }
+
+      const nextRole = await getUserRole(nextSession.user.id);
+      if (!alive) return;
+
+      setRole(nextRole);
+      setLoading(false);
+    }
+
     async function loadSession() {
       try {
-        const { data } = await withTimeout(supabase.auth.getSession());
-        if (!alive) return;
-        setSession(data.session);
-        setUser(data.session?.user ?? null);
-        setRole(getStoredRole());
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        await applySession(data.session);
       } catch (error) {
-        console.error("Auth session load error:", error);
+        console.error("[SAMA AUTH]", error);
+
         if (!alive) return;
+
         setSession(null);
         setUser(null);
-        setRole(getStoredRole());
+        setRole(null);
       } finally {
         if (alive) setLoading(false);
       }
     }
 
-    loadSession();
+    void loadSession();
+
+    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      void applySession(nextSession);
+    });
 
     return () => {
       alive = false;
+      data.subscription.unsubscribe();
     };
   }, []);
 
   const signOut = async () => {
-    window.localStorage.removeItem(ROLE_KEY);
     await supabase.auth.signOut();
-    window.location.href = "/";
   };
 
-  return { user, session, role, loading, signOut };
+  return {
+    user,
+    session,
+    role,
+    loading,
+    signOut,
+  };
 }

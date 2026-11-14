@@ -21,15 +21,24 @@ function AdminDash() {
         db.from("appointments").select("*").order("created_at", { ascending: false }).limit(8),
         db.from("doctor_posts").select("*", { count: "exact", head: true }),
         db.from("doctor_reviews").select("*", { count: "exact", head: true }),
-        db.from("partner_messages").select("*", { count: "exact", head: true }).eq("status", "sent"),
+        db
+          .from("partner_messages")
+          .select("*", { count: "exact", head: true })
+          .eq("status", "sent"),
       ]);
-      const paid = (pays.data ?? []).filter((p) => p.status === "paid").reduce((s, p) => s + Number(p.amount), 0);
+      const paid = (pays.data ?? [])
+        .filter((p: any) => p.status === "paid")
+        .reduce((s: number, p: any) => s + Number(p.amount), 0);
       let recentEnriched: any[] = recent.data ?? [];
       if (recentEnriched.length) {
         const ids = [...new Set(recentEnriched.flatMap((a) => [a.patient_id, a.doctor_id]))];
         const { data: profs } = await db.from("profiles").select("id, full_name").in("id", ids);
-        const m = new Map((profs ?? []).map((p) => [p.id, p]));
-        recentEnriched = recentEnriched.map((a) => ({ ...a, patient: m.get(a.patient_id), doctor: m.get(a.doctor_id) }));
+        const m = new Map((profs ?? []).map((p: any) => [p.id, p]));
+        recentEnriched = recentEnriched.map((a) => ({
+          ...a,
+          patient: m.get(a.patient_id),
+          doctor: m.get(a.doctor_id),
+        }));
       }
       return {
         patients: pats.count ?? 0,
@@ -59,17 +68,29 @@ function AdminDash() {
         <Stat icon={Send} label="Open Care Requests" value={data?.requests ?? 0} />
       </div>
       <Card>
-        <CardHeader><CardTitle>Recent Appointments</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>Recent Appointments</CardTitle>
+        </CardHeader>
         <CardContent>
-          {!data?.recent?.length ? <p className="py-6 text-center text-sm text-muted-foreground">No appointments yet.</p> : (
+          {!data?.recent?.length ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">No appointments yet.</p>
+          ) : (
             <ul className="divide-y">
               {data.recent.map((a: any) => (
                 <li key={a.id} className="flex items-center justify-between py-3 text-sm">
                   <div>
-                    <div className="font-medium">{a.patient?.full_name || "—"} → Dr. {a.doctor?.full_name || "—"}</div>
-                    <div className="text-xs text-muted-foreground">{a.appointment_date} {a.appointment_time?.toString().slice(0,5)}</div>
+                    <div className="font-medium">
+                      {a.patient?.full_name || "—"} → Dr. {a.doctor?.full_name || "—"}
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      {a.appointment_date} {a.appointment_time?.toString().slice(0, 5)}
+                    </div>
                   </div>
-                  <span className={`rounded-full border px-2 py-0.5 text-xs capitalize ${statusColor[a.status]}`}>{a.status}</span>
+                  <span
+                    className={`rounded-full border px-2 py-0.5 text-xs capitalize ${statusColor[a.status]}`}
+                  >
+                    {a.status}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -82,10 +103,16 @@ function AdminDash() {
 
 function Stat({ icon: Icon, label, value }: { icon: any; label: string; value: number | string }) {
   return (
-    <Card><CardContent className="flex items-center gap-3 p-5">
-      <div className="grid h-11 w-11 place-items-center rounded-lg gradient-medical"><Icon className="h-5 w-5 text-primary-foreground" /></div>
-      <div><div className="text-xl font-bold">{value}</div><div className="text-xs text-muted-foreground">{label}</div></div>
-    </CardContent></Card>
+    <Card>
+      <CardContent className="flex items-center gap-3 p-5">
+        <div className="grid h-11 w-11 place-items-center rounded-lg gradient-medical">
+          <Icon className="h-5 w-5 text-primary-foreground" />
+        </div>
+        <div>
+          <div className="text-xl font-bold">{value}</div>
+          <div className="text-xs text-muted-foreground">{label}</div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
-

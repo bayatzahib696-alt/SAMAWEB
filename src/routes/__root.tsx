@@ -4,29 +4,27 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  HeadContent,
-  Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
 
-import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "sonner";
-import { GlobalLanguageButton, LanguageProvider } from "@/lib/language";
+import { GlobalLanguageButton, LanguageProvider, SamaLogo } from "@/lib/language";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#0C0D21] px-4 text-[#E5E2F0]">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <div className="flex justify-center">
+          <SamaLogo />
+        </div>
+        <h1 className="mt-6 text-7xl font-black text-[#037E76]">404</h1>
+        <h2 className="mt-4 text-xl font-black">Page not found</h2>
+        <p className="mt-2 text-sm text-[#E5E2F0]/65">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-xl bg-[#037E76] px-4 py-2.5 text-sm font-extrabold text-[#E5E2F0] transition hover:brightness-110"
           >
             Go home
           </Link>
@@ -39,18 +37,13 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#0C0D21] px-4 text-[#E5E2F0]">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <h1 className="text-xl font-black">This page didn't load</h1>
+        <p className="mt-2 text-sm text-[#E5E2F0]/65">
+          Something went wrong. Try again or return home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -58,13 +51,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="rounded-xl bg-[#037E76] px-4 py-2.5 text-sm font-extrabold text-[#E5E2F0]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="rounded-xl border border-[#E5E2F0]/18 px-4 py-2.5 text-sm font-extrabold"
           >
             Go home
           </a>
@@ -75,49 +68,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SAMA" },
-      { name: "description", content: "SAMA helps patients find doctors, book appointments, and manage care online." },
-      { name: "author", content: "SAMA" },
-      { property: "og:title", content: "SAMA" },
-      { property: "og:description", content: "SAMA helps patients find doctors, book appointments, and manage care online." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@SAMA" },
-      { name: "twitter:title", content: "SAMA" },
-      { name: "twitter:description", content: "SAMA helps patients find doctors, book appointments, and manage care online." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351e3a57-e39d-46b5-8fac-145d3d9925c6/id-preview-a9c461bb--93188623-ef09-4703-84b4-b04657a194a4.lovable.app-1781017545183.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351e3a57-e39d-46b5-8fac-145d3d9925c6/id-preview-a9c461bb--93188623-ef09-4703-84b4-b04657a194a4.lovable.app-1781017545183.png" },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" },
-      { rel: "stylesheet", href: appCss },
-    ],
-  }),
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
-
-function RootShell({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -132,5 +86,3 @@ function RootComponent() {
     </LanguageProvider>
   );
 }
-
-

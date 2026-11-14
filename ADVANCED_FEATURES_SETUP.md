@@ -1,6 +1,6 @@
 # SAMA - Advanced MVP Setup
 
-This ZIP adds the client-requested advanced features to the Lovable/Supabase project.
+This ZIP adds the client-requested advanced features to the SAMA React/Vite + Supabase project.
 
 ## New features added
 

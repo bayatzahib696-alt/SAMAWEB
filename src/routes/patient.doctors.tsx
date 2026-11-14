@@ -36,7 +36,10 @@ function PatientDoctorsRoute() {
 }
 
 function FindDoctor() {
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(() => {
+    const query = new URLSearchParams(window.location.search).get("q");
+    return query ?? "";
+  });
   const [spec, setSpec] = useState<string>("all");
   const [city, setCity] = useState<string>("all");
   const [online, setOnline] = useState<string>("all");
@@ -143,7 +146,7 @@ function FindDoctor() {
   if (error) {
     return (
       <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6 text-center text-destructive">
-        Could not load doctors. Check Supabase tables and policies.
+        We could not load the doctor directory right now. Please try again shortly.
       </div>
     );
   }

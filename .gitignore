@@ -46,3 +46,13 @@ supabase/.temp/
 .vercel/
 node_modules/
 dist/
+
+_typescript_backup/
+.env.local
+.vercel/
+node_modules/
+dist/
+
+SAMA_JavaScript_JSX_Conversion_Patch/
+convert-sama-to-js.mjs
+CONVERT-SAMA-TO-JAVASCRIPT.bat

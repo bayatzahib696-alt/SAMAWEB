@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -33,18 +33,18 @@ function VideoCall() {
         },
     });
     if (!data)
-        return <div className="grid min-h-screen place-items-center text-muted-foreground">Loading…</div>;
-    return (<div className="flex min-h-screen flex-col bg-[oklch(0.15_0.03_240)] text-white">
+        return <div className="grid min-h-screen place-items-center text-muted-foreground">Loadingâ€¦</div>;
+    return (<div className="flex min-h-screen flex-col bg-[#083b3a] text-white">
       <header className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2">
           <Stethoscope className="h-5 w-5"/>
-          <span className="font-bold">SAMA — Video Consultation</span>
+          <span className="font-bold">DARMAN â€” Video Consultation</span>
         </div>
         <div className="text-sm opacity-70">{data.appointment_date} {data.appointment_time?.toString().slice(0, 5)}</div>
       </header>
 
       <div className="grid flex-1 gap-3 p-3 sm:grid-cols-2 sm:gap-4 sm:p-6">
-        <VideoTile name={`Dr. ${data.doctor?.full_name || "—"}`} role="Doctor"/>
+        <VideoTile name={`Dr. ${data.doctor?.full_name || "â€”"}`} role="Doctor"/>
         <VideoTile name={data.patient?.full_name || "Patient"} role="Patient" muted={muted} camOn={cam} you/>
       </div>
 
@@ -72,7 +72,9 @@ function VideoTile({ name, role, muted, camOn = true, you }) {
           {name.charAt(0).toUpperCase()}
         </div>) : (<div className="text-sm opacity-60">Camera off</div>)}
       <div className="absolute bottom-3 left-3 rounded-md bg-black/50 px-2 py-1 text-xs backdrop-blur">
-        {name} {you && "(You)"} · {role} {muted && "· muted"}
+        {name} {you && "(You)"} Â· {role} {muted && "Â· muted"}
       </div>
     </div>);
 }
+
+

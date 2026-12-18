@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -158,3 +158,4 @@ function PatientProfile() {
 function Field({ label, children }) {
     return <div className="space-y-1.5"><Label>{label}</Label>{children}</div>;
 }
+

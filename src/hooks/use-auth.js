@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 export async function getUserRole(userId) {
     const { data, error } = await supabase
@@ -7,7 +7,7 @@ export async function getUserRole(userId) {
         .eq("user_id", userId)
         .maybeSingle();
     if (error) {
-        console.error("[SAMA AUTH]", error);
+        console.error("[DARMAN AUTH]", error);
         return null;
     }
     return data?.role ?? null;
@@ -43,7 +43,7 @@ export function useAuth() {
                 await applySession(data.session);
             }
             catch (error) {
-                console.error("[SAMA AUTH]", error);
+                console.error("[DARMAN AUTH]", error);
                 if (!alive)
                     return;
                 setSession(null);
@@ -75,3 +75,5 @@ export function useAuth() {
         signOut,
     };
 }
+
+

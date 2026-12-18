@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -121,8 +121,8 @@ function CareCoordination() {
           {requests?.length ? requests.map((request) => (<div key={request.id} className="rounded-xl border p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <div className="font-semibold capitalize">{request.partner_type.replace("_", " ")} {request.partner_name ? `· ${request.partner_name}` : ""}</div>
-                  <div className="text-xs text-muted-foreground">Patient: {request.patient?.full_name || "General"} · {new Date(request.created_at).toLocaleString()}</div>
+                  <div className="font-semibold capitalize">{request.partner_type.replace("_", " ")} {request.partner_name ? `Â· ${request.partner_name}` : ""}</div>
+                  <div className="text-xs text-muted-foreground">Patient: {request.patient?.full_name || "General"} Â· {new Date(request.created_at).toLocaleString()}</div>
                   <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{request.message}</p>
                 </div>
                 <Select value={request.status} onValueChange={(v) => updateStatus(request.id, v)}>
@@ -141,3 +141,4 @@ function Metric({ icon: Icon, label, value }) {
 function Field({ label, children }) {
     return <div className="space-y-1.5"><Label>{label}</Label>{children}</div>;
 }
+

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -50,7 +50,7 @@ function DoctorDashboard() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Doctor Dashboard</h1>
         {doctor?.status === "pending" && (<div className="mt-2 rounded-lg border border-warning/40 bg-warning/10 px-4 py-2 text-sm">
-            ⏳ Your account is pending admin approval. You won't appear in patient searches until approved.
+            â³ Your account is pending admin approval. You won't appear in patient searches until approved.
           </div>)}
       </div>
 
@@ -88,7 +88,7 @@ function Section({ title, items, actions }) {
             {items.map((a) => (<li key={a.id} className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="font-medium">{a.patient?.full_name || "Patient"}</div>
-                  <div className="text-xs text-muted-foreground">{a.appointment_date} at {a.appointment_time?.toString().slice(0, 5)} · <span className={`rounded px-1.5 ${statusColor[a.status]}`}>{a.status}</span></div>
+                  <div className="text-xs text-muted-foreground">{a.appointment_date} at {a.appointment_time?.toString().slice(0, 5)} Â· <span className={`rounded px-1.5 ${statusColor[a.status]}`}>{a.status}</span></div>
                   {a.symptoms && <div className="mt-1 text-sm line-clamp-1">{a.symptoms}</div>}
                 </div>
                 <div className="flex gap-2">{actions(a)}</div>
@@ -97,3 +97,4 @@ function Section({ title, items, actions }) {
       </CardContent>
     </Card>);
 }
+

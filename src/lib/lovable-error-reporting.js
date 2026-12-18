@@ -1,4 +1,4 @@
-export function reportLovableError(error, context = {}) {
+﻿export function reportLovableError(error, context = {}) {
     if (typeof window === "undefined")
         return;
     window.__lovableEvents?.captureException?.(error, {
@@ -11,3 +11,4 @@ export function reportLovableError(error, context = {}) {
         severity: "error",
     });
 }
+

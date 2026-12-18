@@ -1,4 +1,4 @@
-import { Toaster as Sonner } from "sonner";
+﻿import { Toaster as Sonner } from "sonner";
 const Toaster = ({ ...props }) => {
     return (<Sonner className="toaster group" toastOptions={{
             classNames: {
@@ -10,3 +10,5 @@ const Toaster = ({ ...props }) => {
         }} {...props}/>);
 };
 export { Toaster };
+
+

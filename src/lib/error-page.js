@@ -1,4 +1,4 @@
-export function renderErrorPage() {
+﻿export function renderErrorPage() {
     return `<!doctype html>
 <html lang="en">
   <head>
@@ -28,3 +28,5 @@ export function renderErrorPage() {
   </body>
 </html>`;
 }
+
+

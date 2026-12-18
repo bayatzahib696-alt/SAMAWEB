@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,7 +49,7 @@ function AdminPosts() {
           {posts?.length ? posts.map((post) => (<article key={post.id} className="rounded-xl border p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex-1">
-                  <div className="text-xs text-muted-foreground">Dr. {post.doctor?.full_name || post.doctor?.email || "Doctor"} · {new Date(post.created_at).toLocaleString()}</div>
+                  <div className="text-xs text-muted-foreground">Dr. {post.doctor?.full_name || post.doctor?.email || "Doctor"} Â· {new Date(post.created_at).toLocaleString()}</div>
                   {post.image_url && <img src={post.image_url} alt="Post" className="my-3 max-h-48 w-full rounded-lg object-cover"/>}
                   <h3 className="font-semibold">{post.title}</h3>
                   <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{post.content}</p>
@@ -67,3 +67,4 @@ function AdminPosts() {
       </Card>
     </div>);
 }
+

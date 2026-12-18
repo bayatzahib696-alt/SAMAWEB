@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,7 +34,7 @@ function PatientDashboard() {
     });
     return (<div className="space-y-8">
       <div className="rounded-2xl border bg-card p-8">
-        <h2 className="text-2xl font-bold">Welcome back, {profile?.full_name || "friend"} 👋</h2>
+        <h2 className="text-2xl font-bold">Welcome back, {profile?.full_name || "friend"} ðŸ‘‹</h2>
         <p className="mt-1 text-muted-foreground">Here's a quick overview of your care.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <QuickLink to="/patient/doctors" icon={Search} label="Find Doctor"/>
@@ -58,7 +58,7 @@ function PatientDashboard() {
               {appts.map((a) => (<li key={a.id} className="flex items-center justify-between py-3">
                   <div>
                     <div className="font-medium">{a.appointment_date} at {a.appointment_time?.toString().slice(0, 5)}</div>
-                    <div className="text-xs text-muted-foreground line-clamp-1">{a.symptoms || "—"}</div>
+                    <div className="text-xs text-muted-foreground line-clamp-1">{a.symptoms || "â€”"}</div>
                   </div>
                   <span className={`rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${statusColor[a.status] || ""}`}>{a.status}</span>
                 </li>))}
@@ -75,3 +75,4 @@ function QuickLink({ to, icon: Icon, label }) {
       <span className="font-medium">{label}</span>
     </Link>);
 }
+

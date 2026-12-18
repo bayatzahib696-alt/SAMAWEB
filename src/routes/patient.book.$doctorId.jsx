@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+﻿import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -69,11 +69,11 @@ function BookAppointment() {
     };
     return (<div className="mx-auto max-w-2xl">
       <h1 className="mb-1 text-3xl font-bold tracking-tight">Book Appointment</h1>
-      <p className="mb-6 text-muted-foreground">Submit your request — the doctor will confirm shortly.</p>
+      <p className="mb-6 text-muted-foreground">Submit your request â€” the doctor will confirm shortly.</p>
 
       <Card>
         <CardHeader>
-          <CardTitle>{doctor ? `Dr. ${doctor.profile?.full_name} • ${doctor.specialty}` : "Loading..."}</CardTitle>
+          <CardTitle>{doctor ? `Dr. ${doctor.profile?.full_name} â€¢ ${doctor.specialty}` : "Loading..."}</CardTitle>
           {doctor && <p className="text-sm text-muted-foreground">Fee: {fmtAFN(doctor.consultation_fee)}</p>}
         </CardHeader>
         <CardContent>
@@ -105,3 +105,4 @@ function BookAppointment() {
       </Card>
     </div>);
 }
+

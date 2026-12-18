@@ -1,4 +1,4 @@
-export const Constants = {
+﻿export const Constants = {
     public: {
         Enums: {
             app_role: ["patient", "doctor", "admin"],
@@ -8,3 +8,5 @@ export const Constants = {
         },
     },
 };
+
+

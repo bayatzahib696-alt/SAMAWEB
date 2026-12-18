@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -44,7 +44,7 @@ function PatientAppointments() {
               <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="font-semibold">Dr. {a.doctor_profile?.full_name || "—"}</div>
+                    <div className="font-semibold">Dr. {a.doctor_profile?.full_name || "â€”"}</div>
                     <span className="text-xs text-muted-foreground">{a.doctor?.specialty}</span>
                   </div>
                   <div className="mt-1 text-sm text-muted-foreground">
@@ -62,3 +62,4 @@ function PatientAppointments() {
         </div>)}
     </div>);
 }
+

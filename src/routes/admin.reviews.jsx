@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,7 +42,7 @@ function AdminReviews() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <div className="font-semibold">Dr. {review.doctor?.full_name || review.doctor?.email || "Doctor"}</div>
-                  <div className="text-xs text-muted-foreground">Patient: {review.patient?.full_name || review.patient?.email || "Patient"} · {new Date(review.created_at).toLocaleString()}</div>
+                  <div className="text-xs text-muted-foreground">Patient: {review.patient?.full_name || review.patient?.email || "Patient"} Â· {new Date(review.created_at).toLocaleString()}</div>
                   <div className="mt-2 flex items-center gap-1 text-warning">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current"/>)}</div>
                   {review.review_text && <p className="mt-2 text-sm text-muted-foreground">{review.review_text}</p>}
                 </div>
@@ -53,3 +53,4 @@ function AdminReviews() {
       </Card>
     </div>);
 }
+

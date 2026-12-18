@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -29,7 +29,7 @@ function PrescriptionPage() {
         },
     });
     if (isLoading)
-        return <div className="p-12 text-center text-muted-foreground">Loading…</div>;
+        return <div className="p-12 text-center text-muted-foreground">Loadingâ€¦</div>;
     if (!data?.rx)
         return (<div className="mx-auto max-w-2xl p-8 text-center">
       <FileText className="mx-auto h-10 w-10 text-muted-foreground"/>
@@ -50,7 +50,7 @@ function PrescriptionPage() {
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle>Visit Summary & Prescription</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">SAMA</p>
+                <p className="mt-1 text-sm text-muted-foreground">DARMAN Â· Ø¯Ø±Ù…Ø§Ù†</p>
               </div>
               <div className="text-right text-xs text-muted-foreground">
                 <div>Date: {new Date(rx.created_at).toLocaleDateString()}</div>
@@ -60,8 +60,8 @@ function PrescriptionPage() {
           </CardHeader>
           <CardContent className="space-y-6 p-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Block label="Patient" value={patient?.full_name || "—"}/>
-              <Block label="Doctor" value={`Dr. ${doctor?.full_name || "—"}`}/>
+              <Block label="Patient" value={patient?.full_name || "â€”"}/>
+              <Block label="Doctor" value={`Dr. ${doctor?.full_name || "â€”"}`}/>
             </div>
             <Block label="Diagnosis" value={rx.diagnosis}/>
             <Block label="Prescription / Medicine" value={rx.medicine}/>
@@ -78,3 +78,5 @@ function Block({ label, value }) {
       <div className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">{value}</div>
     </div>);
 }
+
+

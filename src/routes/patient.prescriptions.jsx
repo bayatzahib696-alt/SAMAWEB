@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -39,7 +39,7 @@ function PatientPrescriptions() {
           {items.map((r) => (<Card key={r.id}>
               <CardContent className="p-5">
                 <div className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</div>
-                <div className="mt-1 font-semibold">Dr. {r.doctor_profile?.full_name || "—"}</div>
+                <div className="mt-1 font-semibold">Dr. {r.doctor_profile?.full_name || "â€”"}</div>
                 <div className="mt-2 text-sm"><span className="font-medium">Diagnosis:</span> {r.diagnosis}</div>
                 <Button asChild variant="outline" size="sm" className="mt-4">
                   <Link to="/prescription/$id" params={{ id: r.appointment_id }}>View full summary</Link>
@@ -49,3 +49,4 @@ function PatientPrescriptions() {
         </div>)}
     </div>);
 }
+

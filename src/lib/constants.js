@@ -1,4 +1,4 @@
-export const SPECIALTIES = [
+﻿export const SPECIALTIES = [
     "General Practice",
     "Cardiology",
     "Pediatrics",
@@ -12,7 +12,7 @@ export const SPECIALTIES = [
 ];
 export const fmtAFN = (n) => {
     if (n == null)
-        return "—";
+        return "â€”";
     const v = typeof n === "string" ? Number(n) : n;
     return `${v.toLocaleString()} AFN`;
 };
@@ -26,3 +26,5 @@ export const statusColor = {
     paid: "bg-success/15 text-success border-success/40",
     refunded: "bg-muted text-muted-foreground border-border",
 };
+
+

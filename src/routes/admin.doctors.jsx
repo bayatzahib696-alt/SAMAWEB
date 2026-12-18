@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
@@ -50,9 +50,9 @@ function AdminDoctors() {
 function DocRow({ d, onApprove, onReject }) {
     return (<Card><CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <div className="font-semibold">Dr. {d.profile?.full_name || "—"} <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-xs capitalize">{d.status}</span></div>
-        <div className="text-xs text-muted-foreground">{d.specialty} · License {d.license_number} · {d.years_experience}y · {fmtAFN(d.consultation_fee)}</div>
-        <div className="text-xs text-muted-foreground">{d.profile?.email} · {d.profile?.phone}</div>
+        <div className="font-semibold">Dr. {d.profile?.full_name || "â€”"} <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-xs capitalize">{d.status}</span></div>
+        <div className="text-xs text-muted-foreground">{d.specialty} Â· License {d.license_number} Â· {d.years_experience}y Â· {fmtAFN(d.consultation_fee)}</div>
+        <div className="text-xs text-muted-foreground">{d.profile?.email} Â· {d.profile?.phone}</div>
       </div>
       {onApprove && (<div className="flex gap-2">
           <Button size="sm" onClick={onApprove}><Check className="mr-1 h-4 w-4"/> Approve</Button>
@@ -60,3 +60,4 @@ function DocRow({ d, onApprove, onReject }) {
         </div>)}
     </CardContent></Card>);
 }
+

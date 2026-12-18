@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,9 +24,9 @@ function AdminUsers() {
             </thead>
             <tbody>
               {(data ?? []).map((u) => (<tr key={u.id} className="border-t">
-                  <td className="px-4 py-3 font-medium">{u.full_name || "—"}</td>
-                  <td className="px-4 py-3">{u.email || "—"}</td>
-                  <td className="px-4 py-3">{u.phone || "—"}</td>
+                  <td className="px-4 py-3 font-medium">{u.full_name || "â€”"}</td>
+                  <td className="px-4 py-3">{u.email || "â€”"}</td>
+                  <td className="px-4 py-3">{u.phone || "â€”"}</td>
                   <td className="px-4 py-3"><div className="flex gap-1">{u.roles.map((r) => <span key={r} className="rounded-full bg-primary/10 px-2 py-0.5 text-xs capitalize text-primary">{r}</span>)}</div></td>
                   <td className="px-4 py-3 text-muted-foreground">{new Date(u.created_at).toLocaleDateString()}</td>
                 </tr>))}
@@ -36,3 +36,4 @@ function AdminUsers() {
       </CardContent></Card>
     </div>);
 }
+

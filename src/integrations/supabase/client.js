@@ -1,4 +1,4 @@
-// Supabase browser client for SAMA.
+﻿// Supabase browser client for DARMAN.
 // Keep the keys in .env.local locally and Vercel/DreamHost environment variables online.
 import { createClient } from "@supabase/supabase-js";
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -14,3 +14,5 @@ export const supabase = createClient(SUPABASE_URL || "https://missing-supabase-u
         detectSessionInUrl: true,
     },
 });
+
+

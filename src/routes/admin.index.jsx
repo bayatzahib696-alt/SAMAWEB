@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -72,7 +72,7 @@ function AdminDash() {
               {data.recent.map((a) => (<li key={a.id} className="flex items-center justify-between py-3 text-sm">
                   <div>
                     <div className="font-medium">
-                      {a.patient?.full_name || "—"} → Dr. {a.doctor?.full_name || "—"}
+                      {a.patient?.full_name || "â€”"} â†’ Dr. {a.doctor?.full_name || "â€”"}
                     </div>
                     <div className="text-xs text-muted-foreground">
                       {a.appointment_date} {a.appointment_time?.toString().slice(0, 5)}
@@ -100,3 +100,4 @@ function Stat({ icon: Icon, label, value }) {
       </CardContent>
     </Card>);
 }
+

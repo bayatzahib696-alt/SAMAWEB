@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+﻿import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { AppShell } from "@/components/app-shell";
 export const Route = createFileRoute("/doctor")({
     component: () => (<AppShell requiredRole="doctor" title="" nav={[
@@ -11,3 +11,4 @@ export const Route = createFileRoute("/doctor")({
       <Outlet />
     </AppShell>),
 });
+

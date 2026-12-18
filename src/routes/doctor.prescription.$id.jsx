@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -91,7 +91,7 @@ function WriteRx() {
         </Link>
         <h1 className="mb-1 text-3xl font-bold tracking-tight">Write Prescription</h1>
         <p className="mb-6 text-sm text-muted-foreground">
-          Patient: {appt?.patient?.full_name || "—"} · {appt?.appointment_date}
+          Patient: {appt?.patient?.full_name || "â€”"} Â· {appt?.appointment_date}
         </p>
         <Card className="mb-6">
           <CardHeader className="flex flex-row items-start gap-3">
@@ -121,7 +121,7 @@ function WriteRx() {
               </div>
               <div className="space-y-1.5">
                 <Label>Prescription medicine</Label>
-                <Textarea rows={3} required value={medicine} onChange={(e) => setMedicine(e.target.value)} placeholder="e.g. Amoxicillin 500mg — 1 tablet 3x/day for 5 days"/>
+                <Textarea rows={3} required value={medicine} onChange={(e) => setMedicine(e.target.value)} placeholder="e.g. Amoxicillin 500mg â€” 1 tablet 3x/day for 5 days"/>
               </div>
               <div className="space-y-1.5">
                 <Label>Instructions</Label>
@@ -148,3 +148,4 @@ function Medical({ label, value, urgent = false, }) {
       <div className="text-sm">{value || "Not added"}</div>
     </div>);
 }
+

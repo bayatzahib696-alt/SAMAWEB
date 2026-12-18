@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import { cva } from "class-variance-authority";
 import { ChevronDown } from "lucide-react";
@@ -29,3 +29,5 @@ const NavigationMenuIndicator = React.forwardRef(({ className, ...props }, ref) 
   </NavigationMenuPrimitive.Indicator>));
 NavigationMenuIndicator.displayName = NavigationMenuPrimitive.Indicator.displayName;
 export { navigationMenuTriggerStyle, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport, };
+
+

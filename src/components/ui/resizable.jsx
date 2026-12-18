@@ -1,4 +1,4 @@
-import { GripVertical } from "lucide-react";
+﻿import { GripVertical } from "lucide-react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { cn } from "@/lib/utils";
 const ResizablePanelGroup = ({ className, ...props }) => (<Group className={cn("flex h-full w-full data-[panel-group-direction=vertical]:flex-col", className)} {...props}/>);
@@ -9,3 +9,5 @@ const ResizableHandle = ({ withHandle, className, ...props }) => (<Separator cla
       </div>)}
   </Separator>);
 export { ResizablePanelGroup, ResizablePanel, ResizableHandle };
+
+

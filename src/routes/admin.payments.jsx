@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,12 +26,13 @@ function AdminPayments() {
       <Card><CardContent className="p-0"><div className="overflow-x-auto"><table className="w-full text-sm">
         <thead className="bg-secondary text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 text-left">Patient</th><th className="px-4 py-3 text-left">Doctor</th><th className="px-4 py-3 text-left">Amount</th><th className="px-4 py-3 text-left">Method</th><th className="px-4 py-3 text-left">Status</th></tr></thead>
         <tbody>{(data ?? []).map((p) => (<tr key={p.id} className="border-t">
-            <td className="px-4 py-3">{p.patient?.full_name || "—"}</td>
-            <td className="px-4 py-3">Dr. {p.doctor?.full_name || "—"}</td>
+            <td className="px-4 py-3">{p.patient?.full_name || "â€”"}</td>
+            <td className="px-4 py-3">Dr. {p.doctor?.full_name || "â€”"}</td>
             <td className="px-4 py-3 font-medium">{fmtAFN(p.amount)}</td>
-            <td className="px-4 py-3 capitalize">{p.payment_method || "—"}</td>
+            <td className="px-4 py-3 capitalize">{p.payment_method || "â€”"}</td>
             <td className="px-4 py-3"><span className={`rounded-full border px-2 py-0.5 text-xs capitalize ${statusColor[p.status]}`}>{p.status}</span></td>
           </tr>))}</tbody>
       </table></div></CardContent></Card>
     </div>);
 }
+

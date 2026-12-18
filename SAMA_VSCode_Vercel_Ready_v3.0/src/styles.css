@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  /* SAMA brand palette - requested August 17, 2026 */
+  --sama-navy: #0c0d21;
+  --sama-emerald: #037e76;
+  --sama-white: #e5e2f0;
+
+  --radius: 0.85rem;
+  --background: #e5e2f0;
+  --foreground: #0c0d21;
+  --card: #f1eff6;
+  --card-foreground: #0c0d21;
+  --popover: #f1eff6;
+  --popover-foreground: #0c0d21;
+  --primary: #037e76;
+  --primary-foreground: #e5e2f0;
+  --primary-glow: #07998f;
+  --secondary: rgb(3 126 118 / 10%);
+  --secondary-foreground: #0c0d21;
+  --muted: rgb(12 13 33 / 6%);
+  --muted-foreground: rgb(12 13 33 / 64%);
+  --accent: rgb(3 126 118 / 13%);
+  --accent-foreground: #0c0d21;
+  --destructive: #b42318;
+  --destructive-foreground: #fff;
+  --success: #037e76;
+  --success-foreground: #e5e2f0;
+  --warning: #8a5a00;
+  --warning-foreground: #fff;
+  --border: rgb(12 13 33 / 14%);
+  --input: rgb(12 13 33 / 18%);
+  --ring: #037e76;
+  --sidebar: #0c0d21;
+  --sidebar-foreground: #e5e2f0;
+  --sidebar-primary: #037e76;
+  --sidebar-primary-foreground: #e5e2f0;
+  --sidebar-accent: rgb(3 126 118 / 22%);
+  --sidebar-accent-foreground: #e5e2f0;
+  --sidebar-border: rgb(229 226 240 / 14%);
+  --sidebar-ring: #037e76;
+}
+
+.dark {
+  --background: #0c0d21;
+  --foreground: #e5e2f0;
+  --card: #14162d;
+  --card-foreground: #e5e2f0;
+  --popover: #14162d;
+  --popover-foreground: #e5e2f0;
+  --primary: #037e76;
+  --primary-foreground: #e5e2f0;
+  --primary-glow: #07998f;
+  --secondary: rgb(3 126 118 / 18%);
+  --secondary-foreground: #e5e2f0;
+  --muted: rgb(229 226 240 / 8%);
+  --muted-foreground: rgb(229 226 240 / 68%);
+  --accent: rgb(3 126 118 / 22%);
+  --accent-foreground: #e5e2f0;
+  --destructive: #d92d20;
+  --destructive-foreground: #fff;
+  --success: #037e76;
+  --success-foreground: #e5e2f0;
+  --warning: #b97900;
+  --warning-foreground: #fff;
+  --border: rgb(229 226 240 / 14%);
+  --input: rgb(229 226 240 / 18%);
+  --ring: #037e76;
+  --sidebar: #0c0d21;
+  --sidebar-foreground: #e5e2f0;
+  --sidebar-primary: #037e76;
+  --sidebar-primary-foreground: #e5e2f0;
+  --sidebar-accent: rgb(3 126 118 / 22%);
+  --sidebar-accent-foreground: #e5e2f0;
+  --sidebar-border: rgb(229 226 240 / 14%);
+  --sidebar-ring: #037e76;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    background: var(--sama-white);
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgb(3 126 118 / 25%);
+    color: var(--sama-navy);
+  }
+}
+
+@utility gradient-medical {
+  background-image: linear-gradient(135deg, #037e76, #0c0d21);
+}
+@utility text-gradient-medical {
+  background-image: linear-gradient(135deg, #037e76, #0c0d21);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sama-focus:focus-visible {
+  outline: 3px solid rgb(3 126 118 / 45%);
+  outline-offset: 2px;
+}

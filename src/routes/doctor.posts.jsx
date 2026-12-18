@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -102,7 +102,7 @@ function DoctorPosts() {
                   {post.image_url && <img src={post.image_url} alt="Post" className="mb-3 max-h-48 w-full rounded-lg object-cover"/>}
                   <h3 className="font-semibold">{post.title}</h3>
                   <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{post.content}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">Status: {post.status} · {new Date(post.created_at).toLocaleString()}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">Status: {post.status} Â· {new Date(post.created_at).toLocaleString()}</p>
                 </div>
                 <div className="flex gap-2">
                   <Select value={post.status} onValueChange={(v) => updateStatus(post.id, v)}>
@@ -120,3 +120,4 @@ function DoctorPosts() {
 function Field({ label, children }) {
     return <div className="space-y-1.5"><Label>{label}</Label>{children}</div>;
 }
+

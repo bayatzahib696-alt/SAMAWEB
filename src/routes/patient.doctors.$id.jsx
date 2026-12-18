@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -377,3 +377,4 @@ function Info({ icon: Icon, label, value, }) {
       <div className="mt-1 font-medium">{value}</div>
     </div>);
 }
+

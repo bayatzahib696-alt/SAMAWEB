@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
+﻿import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useMemo, useState } from "react";
@@ -233,3 +233,4 @@ function Info({ label, value, icon: Icon, }) {
       <div className="line-clamp-1 font-medium">{value}</div>
     </div>);
 }
+
